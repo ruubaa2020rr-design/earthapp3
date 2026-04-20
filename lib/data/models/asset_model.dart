@@ -3,7 +3,7 @@
 /// Represents documents, photos, and videos stored in the system.
 /// Includes [fromJson] / [toJson] for backend integration.
 
-enum AssetCategory { officialDocument, photo, video }
+enum AssetCategory { officialDocument, photo, video, personalDept }
 
 enum AssetClassification { high, medium, low }
 
@@ -56,6 +56,8 @@ class AssetFileInfo {
 class AssetModel {
   final String? id;
   final String name;
+  final String? description;
+  final String? debtType;
   final AssetCategory category;
   final AssetClassification? classification;
   final AssetAction action;
@@ -66,6 +68,8 @@ class AssetModel {
   const AssetModel({
     this.id,
     required this.name,
+    this.description,
+    this.debtType,
     required this.category,
     this.classification,
     required this.action,
@@ -82,6 +86,8 @@ class AssetModel {
         return 'PHOTO';
       case AssetCategory.video:
         return 'VIDEO';
+      case AssetCategory.personalDept:
+        return 'PERSONAL DEPTS';
     }
   }
 
@@ -113,8 +119,11 @@ class AssetModel {
     return AssetModel(
       id: json['id'] as String?,
       name: json['name'] as String? ?? '',
+      description: json['description'] as String?,
+      debtType: json['debt_type'] as String?,
       category: _categoryFromString(json['category'] as String?),
-      classification: _classificationFromString(json['classification'] as String?),
+      classification:
+          _classificationFromString(json['classification'] as String?),
       action: _actionFromString(json['action'] as String?),
       assignedBeneficiary: json['assigned_beneficiary'] as String?,
       lastEdited: json['last_edited'] != null
@@ -130,10 +139,13 @@ class AssetModel {
     return {
       if (id != null) 'id': id,
       'name': name,
+      if (description != null) 'description': description,
+      if (debtType != null) 'debt_type': debtType,
       'category': category.name,
       'classification': classification?.name,
       'action': action.name,
-      if (assignedBeneficiary != null) 'assigned_beneficiary': assignedBeneficiary,
+      if (assignedBeneficiary != null)
+        'assigned_beneficiary': assignedBeneficiary,
       if (lastEdited != null) 'last_edited': lastEdited!.toIso8601String(),
       if (fileInfo != null) 'file_info': fileInfo!.toJson(),
     };
@@ -142,6 +154,8 @@ class AssetModel {
   AssetModel copyWith({
     String? id,
     String? name,
+    String? description,
+    String? debtType,
     AssetCategory? category,
     AssetClassification? classification,
     AssetAction? action,
@@ -152,6 +166,8 @@ class AssetModel {
     return AssetModel(
       id: id ?? this.id,
       name: name ?? this.name,
+      description: description ?? this.description,
+      debtType: debtType ?? this.debtType,
       category: category ?? this.category,
       classification: classification ?? this.classification,
       action: action ?? this.action,

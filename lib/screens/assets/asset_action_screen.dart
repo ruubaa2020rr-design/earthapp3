@@ -6,7 +6,9 @@ import '../../widgets/custom_button.dart';
 import '../../widgets/custom_app_bar.dart';
 
 class AssetActionScreen extends StatefulWidget {
-  const AssetActionScreen({Key? key}) : super(key: key);
+  final bool isPersonalDebt;
+  const AssetActionScreen({Key? key, this.isPersonalDebt = false})
+      : super(key: key);
 
   @override
   _AssetActionScreenState createState() => _AssetActionScreenState();
@@ -16,10 +18,20 @@ class _AssetActionScreenState extends State<AssetActionScreen> {
   String? selectedAction;
   bool isDropdownOpen = false;
 
-  final List<String> actions = [
-    'Delete Asset',
-    'Transfer to Beneficiary',
-  ];
+  late final List<String> actions;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.isPersonalDebt) {
+      actions = ['Transfer to Beneficiary'];
+    } else {
+      actions = [
+        'Delete Asset',
+        'Transfer to Beneficiary',
+      ];
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,12 +1,11 @@
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/routing/app_router.dart';
 import '../../widgets/custom_app_bar.dart';
 
 class AddAssetCategoryScreen extends StatefulWidget {
-  const AddAssetCategoryScreen({Key? key})
-      : super(key: key);
+  const AddAssetCategoryScreen({Key? key}) : super(key: key);
 
   @override
   _AddAssetCategoryScreenState createState() => _AddAssetCategoryScreenState();
@@ -20,6 +19,7 @@ class _AddAssetCategoryScreenState extends State<AddAssetCategoryScreen> {
     'Official Documents',
     'Photos',
     'Videos',
+    'personal depts'
   ];
 
   @override
@@ -77,7 +77,6 @@ class _AddAssetCategoryScreenState extends State<AddAssetCategoryScreen> {
                     ...categories
                         .map((category) => _buildCategoryOption(category))
                         .toList(),
-
                   const Spacer(),
                   const SizedBox(height: 20),
                 ],
@@ -96,7 +95,11 @@ class _AddAssetCategoryScreenState extends State<AddAssetCategoryScreen> {
         setState(() {
           selectedCategory = title;
         });
-        Navigator.pushNamed(context, AppRouter.addAssetDetails);
+        if (title == 'personal depts') {
+          Navigator.pushNamed(context, AppRouter.addPersonalDebt);
+        } else {
+          Navigator.pushNamed(context, AppRouter.addAssetDetails);
+        }
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),

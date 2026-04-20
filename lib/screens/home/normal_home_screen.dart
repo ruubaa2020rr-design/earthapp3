@@ -156,6 +156,17 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
                             arguments: AssetCategory.video,
                           ),
                         ),
+                        const SizedBox(width: 14),
+                        _buildCategoryCard(
+                          'PERSONAL DEPTS',
+                          Icons.description_outlined,
+                          _countByCategory(AssetCategory.personalDept),
+                          () => Navigator.pushNamed(
+                            context,
+                            AppRouter.categoryAssets,
+                            arguments: AssetCategory.personalDept,
+                          ),
+                        ),
                       ],
                     ),
                   ),

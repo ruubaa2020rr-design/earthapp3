@@ -18,6 +18,7 @@ import '../../screens/assets/add_asset_beneficiary_screen.dart';
 import '../../screens/assets/asset_detail_screen.dart';
 import '../../screens/assets/asset_viewer_screen.dart';
 import '../../screens/assets/category_assets_screen.dart';
+import '../../screens/assets/add_personal_debt_screen.dart';
 import '../../data/models/asset_model.dart';
 
 class AppRouter {
@@ -43,6 +44,7 @@ class AppRouter {
   static const String categoryAssets = '/category_assets';
   static const String beneficiaryLogin = '/beneficiary_login';
   static const String assetViewer = '/asset_viewer';
+  static const String addPersonalDebt = '/add_personal_debt';
 
   static Route<dynamic> onGenerateRoute(RouteSettings routeSettings) {
     Widget page;
@@ -78,7 +80,8 @@ class AppRouter {
         page = const AddAssetDetailsScreen();
         break;
       case assetAction:
-        page = const AssetActionScreen();
+        final bool isPersonalDebt = (routeSettings.arguments as bool?) ?? false;
+        page = AssetActionScreen(isPersonalDebt: isPersonalDebt);
         break;
       case selectAssetBeneficiary:
         page = const SelectAssetBeneficiaryScreen();
@@ -100,6 +103,9 @@ class AppRouter {
         break;
       case assetViewer:
         page = AssetViewerScreen(asset: routeSettings.arguments as AssetModel);
+        break;
+      case addPersonalDebt:
+        page = const AddPersonalDebtScreen();
         break;
       case categoryAssets:
         page = CategoryAssetsScreen(

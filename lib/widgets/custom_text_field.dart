@@ -13,18 +13,20 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
   final bool obscureText;
+  final int maxLines;
 
-  const CustomTextField({
-    Key? key,
-    required this.label,
-    this.isPassword = false,
-    this.controller,
-    this.prefixIcon,
-    this.suffixIcon,
-    this.validator,
-    this.keyboardType,
-    this.obscureText = false,
-  }) : super(key: key);
+  const CustomTextField(
+      {Key? key,
+      required this.label,
+      this.isPassword = false,
+      this.controller,
+      this.prefixIcon,
+      this.suffixIcon,
+      this.validator,
+      this.keyboardType,
+      this.obscureText = false,
+      this.maxLines = 1})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,7 @@ class CustomTextField extends StatelessWidget {
         obscureText: isPassword || obscureText,
         keyboardType: keyboardType,
         validator: validator,
+        maxLines: maxLines,
         style: const TextStyle(color: AppColors.textPrimary, fontSize: 15),
         decoration: InputDecoration(
           labelText: label,
@@ -45,7 +48,8 @@ class CustomTextField extends StatelessWidget {
           fillColor: AppColors.cardBackground,
           prefixIcon: prefixIcon,
           suffixIcon: suffixIcon,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           border: OutlineInputBorder(
             borderRadius: borderRadius,
             borderSide: const BorderSide(color: AppColors.divider),

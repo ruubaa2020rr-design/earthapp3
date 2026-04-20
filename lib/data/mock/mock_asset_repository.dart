@@ -3,7 +3,7 @@ import '../repositories/asset_repository.dart';
 
 /// Mock implementation of [AssetRepository] for offline development.
 class MockAssetRepository implements AssetRepository {
-  final List<AssetModel> _assets = [
+  static final List<AssetModel> _assets = [
     // ── Official Documents ─ HIGH ────────────────────────────────────
     AssetModel(
       id: '1',
@@ -239,6 +239,28 @@ class MockAssetRepository implements AssetRepository {
         fileSizeBytes: 8388608,
       ),
     ),
+
+    // ── Personal Debts ───────────────────────────────────────────────
+    AssetModel(
+      id: '18',
+      name: 'صيام شهر رمضان الماضي',
+      description: 'ثلاثة أيام من رمضان بسبب المرض',
+      debtType: 'قضاء صيام',
+      category: AssetCategory.personalDept,
+      action: AssetAction.transferToBeneficiary,
+      assignedBeneficiary: 'Sara',
+      lastEdited: DateTime(2026, 4, 18),
+    ),
+    AssetModel(
+      id: '19',
+      name: 'كفارة يمين',
+      description: 'إطعام مساكين بسبب يمين معقودة',
+      debtType: 'كفارة حلف',
+      category: AssetCategory.personalDept,
+      action: AssetAction.transferToBeneficiary,
+      assignedBeneficiary: 'Ahmed',
+      lastEdited: DateTime(2026, 4, 10),
+    ),
   ];
 
   @override
@@ -278,5 +300,14 @@ class MockAssetRepository implements AssetRepository {
   Future<void> deleteAsset(String id) async {
     await Future.delayed(const Duration(milliseconds: 500));
     _assets.removeWhere((a) => a.id == id);
+  }
+
+  @override
+  Future<void> updateAsset(AssetModel asset) async {
+    await Future.delayed(const Duration(milliseconds: 500));
+    final index = _assets.indexWhere((a) => a.id == asset.id);
+    if (index != -1) {
+      _assets[index] = asset;
+    }
   }
 }

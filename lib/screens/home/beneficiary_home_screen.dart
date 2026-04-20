@@ -101,9 +101,15 @@ class _BeneficiaryHomeScreenState extends State<BeneficiaryHomeScreen> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Navigator.pushNamed(context, AppRouter.categoryAssets, arguments: null);
+                          Navigator.pushNamed(context, AppRouter.categoryAssets,
+                              arguments: null);
                         },
-                        child: const Text('View All', style: TextStyle(color: AppColors.primaryBlue, fontSize: 13, fontWeight: FontWeight.bold, decoration: TextDecoration.underline)),
+                        child: const Text('View All',
+                            style: TextStyle(
+                                color: AppColors.primaryBlue,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                decoration: TextDecoration.underline)),
                       ),
                     ],
                   ),
@@ -139,6 +145,16 @@ class _BeneficiaryHomeScreenState extends State<BeneficiaryHomeScreen> {
                       arguments: AssetCategory.video,
                     ),
                   ),
+                  const SizedBox(height: 16),
+                  _buildCategoryCard(
+                    'PERSONAL DEPTS',
+                    Icons.description_outlined,
+                    () => Navigator.pushNamed(
+                      context,
+                      AppRouter.categoryAssets,
+                      arguments: AssetCategory.personalDept,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -147,8 +163,6 @@ class _BeneficiaryHomeScreenState extends State<BeneficiaryHomeScreen> {
       ),
     );
   }
-
-
 
   Widget _buildSearchBar() {
     return Container(

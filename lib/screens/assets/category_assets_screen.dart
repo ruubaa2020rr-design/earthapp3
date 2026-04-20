@@ -39,7 +39,8 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
   }
 
   void _checkAndShowClassificationDialog() {
-    final isNormalUser = SessionManager.instance.currentUser?.accountType == AccountType.normal;
+    final isNormalUser =
+        SessionManager.instance.currentUser?.accountType == AccountType.normal;
     if (isNormalUser && widget.category == AssetCategory.officialDocument) {
       showDialog(
         context: context,
@@ -100,7 +101,9 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
-                      child: const Text('Not now', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+                      child: const Text('Not now',
+                          style: TextStyle(
+                              fontWeight: FontWeight.w700, fontSize: 12)),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -123,7 +126,8 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
                       ),
                       child: const Text(
                         'Enable Auto-Classification',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 12),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -157,6 +161,8 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
         return 'Photos';
       case AssetCategory.video:
         return 'Videos';
+      case AssetCategory.personalDept:
+        return 'personal depts';
     }
   }
 
@@ -166,7 +172,8 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
       appBar: CustomAppBar(title: _title),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
-          : widget.category == AssetCategory.officialDocument && _isClassificationEnabled
+          : widget.category == AssetCategory.officialDocument &&
+                  _isClassificationEnabled
               ? _buildClassifiedView()
               : _buildFlatGrid(),
     );
@@ -269,36 +276,47 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
     IconData typeIcon;
     Color typeColor;
 
-    switch (fileInfo?.fileExtension ?? '') {
-      case 'pdf':
-        typeIcon = Icons.picture_as_pdf;
-        typeColor = Colors.red;
-        break;
-      case 'png':
-      case 'jpg':
-      case 'jpeg':
-        typeIcon = Icons.image;
-        typeColor = AppColors.primaryBlue;
-        break;
-      case 'mp4':
-      case 'mov':
-        typeIcon = Icons.videocam;
-        typeColor = AppColors.greenMid;
-        break;
-      default:
-        typeIcon = Icons.insert_drive_file;
-        typeColor = AppColors.textHint;
+    if (asset.category == AssetCategory.personalDept) {
+      typeIcon = Icons.description_outlined;
+      typeColor = AppColors.primaryBlue;
+    } else {
+      switch (fileInfo?.fileExtension ?? '') {
+        case 'pdf':
+          typeIcon = Icons.picture_as_pdf;
+          typeColor = Colors.red;
+          break;
+        case 'png':
+        case 'jpg':
+        case 'jpeg':
+          typeIcon = Icons.image;
+          typeColor = AppColors.primaryBlue;
+          break;
+        case 'mp4':
+        case 'mov':
+          typeIcon = Icons.videocam;
+          typeColor = AppColors.greenMid;
+          break;
+        default:
+          typeIcon = Icons.insert_drive_file;
+          typeColor = AppColors.textHint;
+      }
     }
 
     final isBeneficiary = SessionManager.instance.currentUser?.accountType ==
         AccountType.beneficiary;
 
     return GestureDetector(
-      onTap: () => Navigator.pushNamed(
-        context,
-        isBeneficiary ? AppRouter.assetViewer : AppRouter.assetDetail,
-        arguments: asset,
-      ),
+      onTap: () {
+        if (asset.category == AssetCategory.personalDept) {
+          Navigator.pushNamed(context, AppRouter.assetViewer, arguments: asset);
+        } else {
+          Navigator.pushNamed(
+            context,
+            isBeneficiary ? AppRouter.assetViewer : AppRouter.assetDetail,
+            arguments: asset,
+          );
+        }
+      },
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.cardBackground,
@@ -312,7 +330,7 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
             Stack(
               alignment: Alignment.center,
               children: [
-                Icon(Icons.cloud_outlined, size: 48, color: Colors.grey[300]),
+                Icon(typeIcon, size: 48, color: Colors.grey[300]),
                 Positioned(
                   bottom: 0,
                   left: 8,
@@ -365,4 +383,3 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
     );
   }
 }
-
