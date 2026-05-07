@@ -12,6 +12,7 @@ class MockAssetRepository implements AssetRepository {
       classification: AssetClassification.high,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Sara',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 5, 2),
       fileInfo: const AssetFileInfo(
         fileName: 'صك إلكتروني.pdf',
@@ -26,6 +27,7 @@ class MockAssetRepository implements AssetRepository {
       classification: AssetClassification.high,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Ahmed',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 15),
       fileInfo: const AssetFileInfo(
         fileName: 'وكالة شرعية.pdf',
@@ -53,6 +55,7 @@ class MockAssetRepository implements AssetRepository {
       classification: AssetClassification.high,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Khalid',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 2, 20),
       fileInfo: const AssetFileInfo(
         fileName: 'رخصة تجارية.pdf',
@@ -67,6 +70,7 @@ class MockAssetRepository implements AssetRepository {
       classification: AssetClassification.high,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Fatima',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 1, 5),
       fileInfo: const AssetFileInfo(
         fileName: 'سند ملكية.pdf',
@@ -83,6 +87,7 @@ class MockAssetRepository implements AssetRepository {
       classification: AssetClassification.medium,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Sara',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 1),
       fileInfo: const AssetFileInfo(
         fileName: 'شهادة ميلاد.pdf',
@@ -110,6 +115,7 @@ class MockAssetRepository implements AssetRepository {
       classification: AssetClassification.medium,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Ahmed',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 2, 15),
       fileInfo: const AssetFileInfo(
         fileName: 'جواز سفر.pdf',
@@ -152,6 +158,7 @@ class MockAssetRepository implements AssetRepository {
       classification: AssetClassification.low,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Fatima',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2025, 12, 25),
       fileInfo: const AssetFileInfo(
         fileName: 'كشف حساب.pdf',
@@ -167,6 +174,7 @@ class MockAssetRepository implements AssetRepository {
       category: AssetCategory.photo,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Aryam',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 5, 2),
       fileInfo: const AssetFileInfo(
         fileName: 'Photo of.png',
@@ -180,6 +188,7 @@ class MockAssetRepository implements AssetRepository {
       category: AssetCategory.photo,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Sara',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 20),
       fileInfo: const AssetFileInfo(
         fileName: 'memories.jpg',
@@ -207,6 +216,7 @@ class MockAssetRepository implements AssetRepository {
       category: AssetCategory.video,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Ahmed',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 10),
       fileInfo: const AssetFileInfo(
         fileName: 'video of.mp4',
@@ -232,6 +242,7 @@ class MockAssetRepository implements AssetRepository {
       category: AssetCategory.video,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Fatima',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 2, 1),
       fileInfo: const AssetFileInfo(
         fileName: 'graduation.mp4',
@@ -249,6 +260,7 @@ class MockAssetRepository implements AssetRepository {
       category: AssetCategory.personalDept,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Sara',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 18),
     ),
     AssetModel(
@@ -259,6 +271,7 @@ class MockAssetRepository implements AssetRepository {
       category: AssetCategory.personalDept,
       action: AssetAction.transferToBeneficiary,
       assignedBeneficiary: 'Ahmed',
+      senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 10),
     ),
   ];

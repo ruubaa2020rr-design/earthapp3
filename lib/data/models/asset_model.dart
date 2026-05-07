@@ -62,6 +62,7 @@ class AssetModel {
   final AssetClassification? classification;
   final AssetAction action;
   final String? assignedBeneficiary;
+  final String? senderName;
   final DateTime? lastEdited;
   final AssetFileInfo? fileInfo;
 
@@ -74,6 +75,7 @@ class AssetModel {
     this.classification,
     required this.action,
     this.assignedBeneficiary,
+    this.senderName,
     this.lastEdited,
     this.fileInfo,
   });
@@ -126,6 +128,7 @@ class AssetModel {
           _classificationFromString(json['classification'] as String?),
       action: _actionFromString(json['action'] as String?),
       assignedBeneficiary: json['assigned_beneficiary'] as String?,
+      senderName: json['sender_name'] as String?,
       lastEdited: json['last_edited'] != null
           ? DateTime.tryParse(json['last_edited'] as String)
           : null,
@@ -146,6 +149,7 @@ class AssetModel {
       'action': action.name,
       if (assignedBeneficiary != null)
         'assigned_beneficiary': assignedBeneficiary,
+      if (senderName != null) 'sender_name': senderName,
       if (lastEdited != null) 'last_edited': lastEdited!.toIso8601String(),
       if (fileInfo != null) 'file_info': fileInfo!.toJson(),
     };
@@ -160,6 +164,7 @@ class AssetModel {
     AssetClassification? classification,
     AssetAction? action,
     String? assignedBeneficiary,
+    String? senderName,
     DateTime? lastEdited,
     AssetFileInfo? fileInfo,
   }) {
@@ -172,6 +177,7 @@ class AssetModel {
       classification: classification ?? this.classification,
       action: action ?? this.action,
       assignedBeneficiary: assignedBeneficiary ?? this.assignedBeneficiary,
+      senderName: senderName ?? this.senderName,
       lastEdited: lastEdited ?? this.lastEdited,
       fileInfo: fileInfo ?? this.fileInfo,
     );

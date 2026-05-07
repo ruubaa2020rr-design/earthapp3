@@ -57,7 +57,7 @@ class AppTheme {
       ),
 
       // Elevated buttons
-      elevatedButtonTheme: ElevatedButtonThemeData(
+      /*elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primaryBlue, // updated param
           foregroundColor: AppColors.textOnPrimary, // updated param
@@ -67,12 +67,38 @@ class AppTheme {
           ),
           textStyle: AppTextStyles.button,
         ),
+      ),*/
+
+      // Elevated buttons
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primaryBlue,
+          foregroundColor: AppColors.textOnPrimary,
+          minimumSize: const Size(double.infinity, 50),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          textStyle: AppTextStyles.button,
+        ),
       ),
+
+      // Outlined buttons
+      /*outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.primaryBlue, // updated param
+          minimumSize: const Size(double.infinity, 50),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          side: const BorderSide(color: AppColors.primaryBlue),
+          textStyle: AppTextStyles.button,
+        ),
+      ),*/
 
       // Outlined buttons
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primaryBlue, // updated param
+          foregroundColor: AppColors.primaryBlue,
           minimumSize: const Size(double.infinity, 50),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(30),

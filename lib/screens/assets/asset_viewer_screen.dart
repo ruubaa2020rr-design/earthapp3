@@ -40,6 +40,10 @@ class _AssetViewerScreenState extends State<AssetViewerScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // ── "Sent by" badge for beneficiary users ────────────
+            if (!_isNormalUser && _asset.senderName != null)
+              _buildSentByBadge(),
+
             _buildAssetContent(context),
             const SizedBox(height: 32),
             if (_asset.category == AssetCategory.personalDept && _isNormalUser)
@@ -53,6 +57,81 @@ class _AssetViewerScreenState extends State<AssetViewerScreen> {
               _buildDownloadButton(),
           ],
         ),
+      ),
+    );
+  }
+
+  /// Beautiful "Sent by" badge displayed at the top for beneficiary users.
+  Widget _buildSentByBadge() {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primaryBlue.withOpacity(0.08),
+            AppColors.greenMid.withOpacity(0.08),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: AppColors.primaryBlue.withOpacity(0.2),
+        ),
+      ),
+      child: Row(
+        children: [
+          // User avatar icon
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: AppColors.primaryBlue.withOpacity(0.12),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.person,
+              color: AppColors.primaryBlue,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 14),
+
+          // "Sent by" text
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Sent by',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textHint,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  _asset.senderName!,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primaryBlue,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Small arrow icon
+          Icon(
+            Icons.verified,
+            color: AppColors.greenMid,
+            size: 22,
+          ),
+        ],
       ),
     );
   }
@@ -169,7 +248,7 @@ class _AssetViewerScreenState extends State<AssetViewerScreen> {
       'كفارة حلف',
       'اشتراك جمعيه',
       'زكاة ذهب',
-      'others',
+      'أخرى',
     ];
 
     showModalBottomSheet(
@@ -280,8 +359,6 @@ class _AssetViewerScreenState extends State<AssetViewerScreen> {
                           }
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primaryBlue,
-                          foregroundColor: Colors.white,
                           minimumSize: const Size(double.infinity, 50),
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12)),
@@ -339,8 +416,6 @@ class _AssetViewerScreenState extends State<AssetViewerScreen> {
         ElevatedButton.icon(
           onPressed: () => _showEditDebtDialog(context),
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primaryBlue,
-            foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -354,8 +429,6 @@ class _AssetViewerScreenState extends State<AssetViewerScreen> {
         ElevatedButton.icon(
           onPressed: () => _confirmDeleteDebt(context),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.white,
-            foregroundColor: Colors.red,
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),

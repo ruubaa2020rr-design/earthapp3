@@ -33,8 +33,7 @@ class SettingsScreen extends StatelessWidget {
             SettingItem(
               icon: Icons.person_outline,
               title: 'Account Information',
-              onTap: () =>
-                  Navigator.pushNamed(context, AppRouter.accountInfo),
+              onTap: () => Navigator.pushNamed(context, AppRouter.accountInfo),
             ),
             const Divider(),
             SettingItem(
@@ -48,7 +47,6 @@ class SettingsScreen extends StatelessWidget {
               title: 'Appearance',
               onTap: () {},
             ),
-
             const Divider(),
             SettingItem(
               icon: Icons.logout,
@@ -59,36 +57,6 @@ class SettingsScreen extends StatelessWidget {
                   context,
                   AppRouter.intro,
                   (route) => false,
-                );
-              },
-            ),
-            const Divider(),
-            SettingItem(
-              icon: Icons.delete_outline,
-              title: 'Delete Account',
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: const Text('Delete Account'),
-                    content: const Text(
-                        'Are you sure you want to delete your account? This action cannot be undone.'),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('Cancel',
-                            style: TextStyle(color: Colors.grey)),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          // TODO: Handle delete account logic here
-                          Navigator.pop(context);
-                        },
-                        child: const Text('Delete',
-                            style: TextStyle(color: AppColors.error)),
-                      ),
-                    ],
-                  ),
                 );
               },
             ),
@@ -110,7 +78,8 @@ class SettingsScreen extends StatelessWidget {
                 showModalBottomSheet(
                   context: context,
                   shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(20)),
                   ),
                   builder: (context) {
                     return Padding(
@@ -163,7 +132,8 @@ class SettingsScreen extends StatelessWidget {
                                     Navigator.pop(context);
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       const SnackBar(
-                                        content: Text('Email copied to clipboard'),
+                                        content:
+                                            Text('Email copied to clipboard'),
                                         behavior: SnackBarBehavior.floating,
                                       ),
                                     );
@@ -177,6 +147,56 @@ class SettingsScreen extends StatelessWidget {
                       ),
                     );
                   },
+                );
+              },
+            ),
+            const Divider(),
+            SettingItem(
+              icon: Icons.delete_outline,
+              title: 'Delete Account',
+              textColor: AppColors.error,
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
+                    title: const Text(
+                      'Delete Account',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    content: const Text(
+                      'Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently removed.',
+                      style: TextStyle(
+                          fontSize: 14, color: AppColors.textSecondary),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        child: const Text('Cancel',
+                            style: TextStyle(color: Colors.grey)),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(ctx); // close dialog
+                          SessionManager.instance.clear();
+                          Navigator.pushNamedAndRemoveUntil(
+                            context,
+                            AppRouter.intro,
+                            (route) => false,
+                          );
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Account deleted successfully'),
+                              behavior: SnackBarBehavior.floating,
+                            ),
+                          );
+                        },
+                        child: const Text('Delete',
+                            style: TextStyle(color: AppColors.error)),
+                      ),
+                    ],
+                  ),
                 );
               },
             ),

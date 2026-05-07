@@ -57,9 +57,10 @@ class IntroScreen extends StatelessWidget {
                             context, AppRouter.login);
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            AppColors.greenMuted.withOpacity(0.5), // updated
-                        foregroundColor: Colors.white, // updated
+                        //backgroundColor: AppColors.greenMuted.withOpacity(0.5), // updated
+                        //foregroundColor: Colors.white, // updated
+                        backgroundColor: AppColors.greenMuted.withOpacity(0.5),
+                        foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

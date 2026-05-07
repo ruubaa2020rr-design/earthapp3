@@ -18,6 +18,9 @@ class _AssetActionScreenState extends State<AssetActionScreen> {
   String? selectedAction;
   bool isDropdownOpen = false;
 
+  /// Controller for the sender name field (required for Transfer).
+  final _senderNameController = TextEditingController();
+
   late final List<String> actions;
 
   @override
@@ -31,6 +34,12 @@ class _AssetActionScreenState extends State<AssetActionScreen> {
         'Transfer to Beneficiary',
       ];
     }
+  }
+
+  @override
+  void dispose() {
+    _senderNameController.dispose();
+    super.dispose();
   }
 
   @override
@@ -96,6 +105,38 @@ class _AssetActionScreenState extends State<AssetActionScreen> {
               // Dropdown options
               if (isDropdownOpen)
                 ...actions.map((action) => _buildActionOption(action)).toList(),
+
+              // ── Sender name field (visible when Transfer is selected) ──
+              if (selectedAction == 'Transfer to Beneficiary') ...[
+                const SizedBox(height: 20),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 16, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppColors.divider),
+                  ),
+                  child: TextField(
+                    controller: _senderNameController,
+                    decoration: const InputDecoration(
+                      labelText: 'Your Name (required)',
+                      labelStyle: TextStyle(
+                        color: AppColors.textHint,
+                        fontSize: 14,
+                      ),
+                      hintText: 'Enter your name so the beneficiary knows who sent this',
+                      hintStyle: TextStyle(
+                        color: AppColors.textHint,
+                        fontSize: 12,
+                      ),
+                      border: InputBorder.none,
+                      prefixIcon: Icon(Icons.person_outline,
+                          color: AppColors.textHint, size: 20),
+                    ),
+                  ),
+                ),
+              ],
 
               const Spacer(),
 
@@ -172,7 +213,21 @@ class _AssetActionScreenState extends State<AssetActionScreen> {
 
   void _onSave() {
     if (selectedAction == 'Transfer to Beneficiary') {
-      Navigator.pushNamed(context, AppRouter.selectAssetBeneficiary);
+      // Validate sender name
+      final senderName = _senderNameController.text.trim();
+      if (senderName.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Please enter your name so the beneficiary knows who transferred this asset'),
+          ),
+        );
+        return;
+      }
+      Navigator.pushNamed(
+        context,
+        AppRouter.selectAssetBeneficiary,
+        arguments: {'senderName': senderName},
+      );
     } else {
       // Return to home or show success message
       ScaffoldMessenger.of(context).showSnackBar(
@@ -180,7 +235,7 @@ class _AssetActionScreenState extends State<AssetActionScreen> {
             content: Text('Asset saved and action recorded successfully!')),
       );
       Navigator.pushNamedAndRemoveUntil(
-          context, AppRouter.home, (route) => false);
+          context, AppRouter.mainShell, (route) => false);
     }
   }
 }

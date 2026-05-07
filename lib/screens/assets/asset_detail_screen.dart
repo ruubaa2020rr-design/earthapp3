@@ -27,6 +27,12 @@ class AssetDetailScreen extends StatelessWidget {
             const SizedBox(height: 16),
             _buildInfoField('Category :', asset.categoryLabel),
             const SizedBox(height: 16),
+            // Classification field (only for official documents)
+            if (asset.category == AssetCategory.officialDocument &&
+                asset.classification != null) ...[
+              _buildClassificationField(),
+              const SizedBox(height: 16),
+            ],
             _buildInfoField('Action :', asset.actionLabel),
             const SizedBox(height: 16),
             _buildInfoField(
@@ -94,6 +100,52 @@ class AssetDetailScreen extends StatelessWidget {
                 color: AppColors.primaryBlue,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildClassificationField() {
+    Color classColor;
+    switch (asset.classification!) {
+      case AssetClassification.high:
+        classColor = Colors.red;
+        break;
+      case AssetClassification.medium:
+        classColor = Colors.orange;
+        break;
+      case AssetClassification.low:
+        classColor = Colors.green;
+        break;
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.divider),
+      ),
+      child: RichText(
+        text: TextSpan(
+          children: [
+            const TextSpan(
+              text: 'Classification : ',
+              style: TextStyle(
+                color: AppColors.textHint,
+                fontSize: 14,
+              ),
+            ),
+            TextSpan(
+              text: asset.classificationLabel,
+              style: TextStyle(
+                color: classColor,
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ],

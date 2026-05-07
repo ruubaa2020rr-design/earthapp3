@@ -1,18 +1,18 @@
 // lib/screens/home/normal_home_screen.dart
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
+
 import '../../core/routing/app_router.dart';
-import '../../widgets/custom_app_bar.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../services/session_manager.dart';
-import '../../data/models/asset_model.dart';
 import '../../data/mock/mock_asset_repository.dart';
+import '../../data/models/asset_model.dart';
+import '../../services/session_manager.dart';
+import '../../widgets/custom_app_bar.dart';
 
 /// Home screen for normal (asset holder) accounts.
 ///
-/// Layout from Figma: greeting, search bar, horizontally scrollable
-/// category cards (Official Document, Photos, Videos), and a
-/// "Learn More" section about Deletion / Transfer.
+/// Layout: greeting, search bar, horizontally scrollable category cards,
+/// and a "Learn More" section about Deletion / Transfer.
 class NormalHomeScreen extends StatefulWidget {
   const NormalHomeScreen({Key? key}) : super(key: key);
 
@@ -21,10 +21,11 @@ class NormalHomeScreen extends StatefulWidget {
 }
 
 class _NormalHomeScreenState extends State<NormalHomeScreen> {
-  final _searchController = TextEditingController();
-  final _repo = MockAssetRepository();
-  List<AssetModel> _allAssets = [];
-  List<AssetModel> _filteredAssets = [];
+  final TextEditingController _searchController = TextEditingController();
+  final MockAssetRepository _repo = MockAssetRepository();
+
+  List<AssetModel> _allAssets = <AssetModel>[];
+  List<AssetModel> _filteredAssets = <AssetModel>[];
 
   @override
   void initState() {
@@ -35,13 +36,15 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
 
   @override
   void dispose() {
+    _searchController.removeListener(_onSearch);
     _searchController.dispose();
     super.dispose();
   }
 
   Future<void> _loadAssets() async {
-    final assets = await _repo.getAssets();
+    final List<AssetModel> assets = await _repo.getAssets();
     if (!mounted) return;
+
     setState(() {
       _allAssets = assets;
       _filteredAssets = assets;
@@ -49,12 +52,13 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
   }
 
   void _onSearch() {
-    final q = _searchController.text.trim().toLowerCase();
+    final String q = _searchController.text.trim().toLowerCase();
+
     setState(() {
       if (q.isEmpty) {
         _filteredAssets = _allAssets;
       } else {
-        _filteredAssets = _allAssets.where((a) {
+        _filteredAssets = _allAssets.where((AssetModel a) {
           return a.name.toLowerCase().contains(q) ||
               a.categoryLabel.toLowerCase().contains(q) ||
               (a.fileInfo?.fileName.toLowerCase().contains(q) ?? false);
@@ -64,12 +68,17 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
   }
 
   int _countByCategory(AssetCategory cat) {
-    return _filteredAssets.where((a) => a.category == cat).length;
+    return _filteredAssets.where((AssetModel a) => a.category == cat).length;
+  }
+
+  Color _mix(Color base, Color target, double amount) {
+    return Color.lerp(base, target, amount) ?? base;
   }
 
   @override
   Widget build(BuildContext context) {
-    final name = SessionManager.instance.displayName;
+    final String name = SessionManager.instance.displayName;
+
     return Scaffold(
       appBar: CustomAppBar(
         title: 'HI, ${name.toUpperCase()}',
@@ -78,18 +87,14 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
       ),
       body: Column(
         children: [
-          // ── Body ────────────────────────────────────────────
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Search bar
                   _buildSearchBar(),
                   const SizedBox(height: 24),
-
-                  // Section title
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -104,31 +109,37 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Navigator.pushNamed(context, AppRouter.categoryAssets,
-                              arguments: null);
+                          Navigator.pushNamed(
+                            context,
+                            AppRouter.categoryAssets,
+                            arguments: null,
+                          );
                         },
-                        child: const Text('View All',
-                            style: TextStyle(
-                                color: AppColors.primaryBlue,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
-                                decoration: TextDecoration.underline)),
+                        child: const Text(
+                          'View All',
+                          style: TextStyle(
+                            color: AppColors.primaryBlue,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 16),
-
-                  // Horizontally scrollable category cards
                   SizedBox(
-                    height: 180,
+                    height: 190,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       children: [
                         _buildCategoryCard(
-                          'OFFICIAL\nDOCUMENT',
-                          Icons.description_outlined,
-                          _countByCategory(AssetCategory.officialDocument),
-                          () => Navigator.pushNamed(
+                          label: 'OFFICIAL\nDOCUMENT',
+                          icon: Icons.description_outlined,
+                          count:
+                              _countByCategory(AssetCategory.officialDocument),
+                          baseColor: const Color(0xFF95A7BF),
+                          onTap: () => Navigator.pushNamed(
                             context,
                             AppRouter.categoryAssets,
                             arguments: AssetCategory.officialDocument,
@@ -136,10 +147,11 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
                         ),
                         const SizedBox(width: 14),
                         _buildCategoryCard(
-                          'PHOTOS',
-                          Icons.camera_alt_outlined,
-                          _countByCategory(AssetCategory.photo),
-                          () => Navigator.pushNamed(
+                          label: 'PHOTOS',
+                          icon: Icons.camera_alt_outlined,
+                          count: _countByCategory(AssetCategory.photo),
+                          baseColor: const Color(0xFF99B5AE),
+                          onTap: () => Navigator.pushNamed(
                             context,
                             AppRouter.categoryAssets,
                             arguments: AssetCategory.photo,
@@ -147,10 +159,11 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
                         ),
                         const SizedBox(width: 14),
                         _buildCategoryCard(
-                          'VIDEOS',
-                          Icons.videocam_outlined,
-                          _countByCategory(AssetCategory.video),
-                          () => Navigator.pushNamed(
+                          label: 'VIDEOS',
+                          icon: Icons.videocam_outlined,
+                          count: _countByCategory(AssetCategory.video),
+                          baseColor: const Color(0xFF98A3BD),
+                          onTap: () => Navigator.pushNamed(
                             context,
                             AppRouter.categoryAssets,
                             arguments: AssetCategory.video,
@@ -158,10 +171,11 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
                         ),
                         const SizedBox(width: 14),
                         _buildCategoryCard(
-                          'PERSONAL DEPTS',
-                          Icons.description_outlined,
-                          _countByCategory(AssetCategory.personalDept),
-                          () => Navigator.pushNamed(
+                          label: 'PERSONAL DEPTS',
+                          icon: Icons.description_outlined,
+                          count: _countByCategory(AssetCategory.personalDept),
+                          baseColor: const Color(0xFFB0A6C1),
+                          onTap: () => Navigator.pushNamed(
                             context,
                             AppRouter.categoryAssets,
                             arguments: AssetCategory.personalDept,
@@ -171,8 +185,6 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
                     ),
                   ),
                   const SizedBox(height: 50),
-
-                  // "Learn More" section
                   Text(
                     'LEARN MORE ABOUT WHAT WILL\nHAPPEN TO YOUR ASSETS',
                     style: AppTextStyles.heading3.copyWith(
@@ -213,7 +225,6 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
         decoration: const InputDecoration(
           hintText: 'search',
           hintStyle: TextStyle(color: AppColors.textHint, fontSize: 14),
-          prefixIcon: null,
           suffixIcon: Icon(Icons.search, color: AppColors.textHint),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -222,53 +233,181 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
     );
   }
 
-  Widget _buildCategoryCard(
-    String label,
-    IconData icon,
-    int count,
-    VoidCallback onTap,
-  ) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 160,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: const Color(0xFFB8C9D0),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
+  Widget _buildCategoryCard({
+    required String label,
+    required IconData icon,
+    required int count,
+    required Color baseColor,
+    required VoidCallback onTap,
+  }) {
+    final Color backgroundTop = _mix(baseColor, Colors.white, 0.08);
+    final Color backgroundBottom = _mix(baseColor, Colors.black, 0.08);
+    final Color pillColor = Colors.black.withOpacity(0.35);
+
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(26),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(26),
+        onTap: onTap,
+        child: Container(
+          width: 176,
+          height: 186,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: <Color>[
+                backgroundTop,
+                baseColor,
+                backgroundBottom,
+              ],
             ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            const Spacer(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: Text(
-                    label,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 13,
-                      letterSpacing: 1.0,
-                      height: 1.3,
+            borderRadius: BorderRadius.circular(26),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: Colors.black.withOpacity(0.12),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Stack(
+            children: [
+              Positioned(
+                top: 14,
+                left: 14,
+                right: 14,
+                bottom: 70,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.16),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.10),
+                            width: 1,
+                          ),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            icon,
+                            size: 44,
+                            color: Colors.white.withOpacity(0.72),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.14),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: const SizedBox.shrink(),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Expanded(
+                            child: Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.10),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: const SizedBox.shrink(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                top: 14,
+                right: 14,
+                child: Container(
+                  width: 44,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.20),
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(
+                      color: Colors.white.withOpacity(0.15),
+                      width: 1,
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      count.toString(),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ),
-                Icon(icon, color: Colors.white70, size: 28),
-              ],
-            ),
-          ],
+              ),
+              Positioned(
+                left: 14,
+                right: 14,
+                bottom: 14,
+                child: Container(
+                  height: 54,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    color: pillColor,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: Colors.white.withOpacity(0.12),
+                      width: 1,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          label,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12.5,
+                            letterSpacing: 1.0,
+                            height: 1.15,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        width: 34,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.16),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          icon,
+                          color: Colors.white.withOpacity(0.95),
+                          size: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -315,8 +454,10 @@ class _NormalHomeScreenState extends State<NormalHomeScreen> {
   void _showInfoDialog(String title, String description) {
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      builder: (BuildContext ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
         title: Text(
           title,
           style: const TextStyle(

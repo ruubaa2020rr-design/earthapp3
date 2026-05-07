@@ -33,7 +33,7 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
   void initState() {
     super.initState();
     _loadAssets();
-    WidgetsBinding.instance?.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkAndShowClassificationDialog();
     });
   }
@@ -95,7 +95,8 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
                       },
                       style: TextButton.styleFrom(
                         backgroundColor: Colors.grey[300],
-                        foregroundColor: AppColors.textSecondary,
+                        //foregroundColor: AppColors.textSecondary,
+
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(24),
                         ),
@@ -116,6 +117,8 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
                         setState(() => _isClassificationEnabled = true);
                       },
                       style: ElevatedButton.styleFrom(
+                        //backgroundColor: AppColors.primaryBlue,
+                        //foregroundColor: Colors.white,
                         backgroundColor: AppColors.primaryBlue,
                         foregroundColor: Colors.white,
                         elevation: 0,
@@ -195,17 +198,18 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
       padding: const EdgeInsets.all(20),
       child: Column(
         children: [
-          _buildClassificationSection('HIGH', highAssets),
+          _buildClassificationSection('HIGH', highAssets, Colors.red),
           const SizedBox(height: 16),
-          _buildClassificationSection('MEDIUM', medAssets),
+          _buildClassificationSection('MEDIUM', medAssets, Colors.yellow),
           const SizedBox(height: 16),
-          _buildClassificationSection('LOW', lowAssets),
+          _buildClassificationSection('LOW', lowAssets, Colors.green),
         ],
       ),
     );
   }
 
-  Widget _buildClassificationSection(String label, List<AssetModel> assets) {
+  Widget _buildClassificationSection(
+      String label, List<AssetModel> assets, Color textColor) {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
@@ -213,10 +217,10 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
         tilePadding: EdgeInsets.zero,
         title: Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+            color: textColor,
           ),
         ),
         children: [
