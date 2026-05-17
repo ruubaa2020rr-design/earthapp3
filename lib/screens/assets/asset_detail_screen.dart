@@ -1,6 +1,7 @@
 // lib/screens/assets/asset_detail_screen.dart
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/routing/app_router.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../data/models/asset_model.dart';
 
@@ -46,7 +47,37 @@ class AssetDetailScreen extends StatelessWidget {
             // File preview card
             if (asset.fileInfo != null) _buildFilePreview(context),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: 24),
+
+            // ── View Content button ──
+            GestureDetector(
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  AppRouter.assetViewer,
+                  arguments: asset,
+                );
+              },
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryBlue,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Text(
+                  'View Content',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 12),
 
             // Delete button
             GestureDetector(

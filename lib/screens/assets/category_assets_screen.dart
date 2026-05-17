@@ -33,7 +33,7 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
   void initState() {
     super.initState();
     _loadAssets();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance?.addPostFrameCallback((_) {
       _checkAndShowClassificationDialog();
     });
   }
@@ -220,7 +220,7 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: textColor,
+            color: textColor ?? AppColors.textPrimary,
           ),
         ),
         children: [
@@ -362,7 +362,7 @@ class _CategoryAssetsScreenState extends State<CategoryAssetsScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: Text(
-                fileInfo?.fileName ?? asset.name,
+                asset.name, //?? fileInfo?.fileName,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

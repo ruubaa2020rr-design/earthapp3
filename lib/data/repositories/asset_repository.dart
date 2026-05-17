@@ -19,4 +19,7 @@ abstract class AssetRepository {
 
   /// Delete an asset.
   Future<void> deleteAsset(String id);
+
+  /// Update an existing asset.
+  Future<void> updateAsset(AssetModel asset);
 }

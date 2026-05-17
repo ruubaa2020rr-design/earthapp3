@@ -7,7 +7,7 @@ class MockAssetRepository implements AssetRepository {
     // ── Official Documents ─ HIGH ────────────────────────────────────
     AssetModel(
       id: '1',
-      name: 'تقسيم التركة',
+      name: 'صك إلكتروني',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.high,
       action: AssetAction.transferToBeneficiary,
@@ -15,14 +15,15 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 5, 2),
       fileInfo: const AssetFileInfo(
-        fileName: 'تقسيم التركة.pdf',
+        fileName: 'doc1.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc1.pdf',
       ),
     ),
     AssetModel(
       id: '2',
-      name: 'حصر الورثة',
+      name: 'وكالة شرعية',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.high,
       action: AssetAction.transferToBeneficiary,
@@ -30,27 +31,29 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 15),
       fileInfo: const AssetFileInfo(
-        fileName: 'حصر الورثة.pdf',
+        fileName: 'doc2.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc2.pdf',
       ),
     ),
     AssetModel(
       id: '3',
-      name: 'شهادة وفاة',
+      name: 'عقد إيجار',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.high,
       action: AssetAction.deletion,
       lastEdited: DateTime(2026, 3, 10),
       fileInfo: const AssetFileInfo(
-        fileName: 'شهادة وفاة.pdf',
+        fileName: 'doc3.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc3.pdf',
       ),
     ),
     AssetModel(
       id: '4',
-      name: 'إقرار مديونية',
+      name: 'رخصة تجارية',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.high,
       action: AssetAction.transferToBeneficiary,
@@ -58,14 +61,15 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 2, 20),
       fileInfo: const AssetFileInfo(
-        fileName: 'إقرار مديونية.pdf',
+        fileName: 'doc4.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc4.pdf',
       ),
     ),
     AssetModel(
       id: '5',
-      name: 'وثيقة وصية',
+      name: 'سند ملكية',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.high,
       action: AssetAction.transferToBeneficiary,
@@ -73,16 +77,17 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 1, 5),
       fileInfo: const AssetFileInfo(
-        fileName: 'وثيقة وصية.pdf',
+        fileName: 'doc1.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc1.pdf',
       ),
     ),
 
     // ── Official Documents ─ MEDIUM ──────────────────────────────────
     AssetModel(
       id: '6',
-      name: 'رقم الهوية الوطنية',
+      name: 'شهادة ميلاد',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.medium,
       action: AssetAction.transferToBeneficiary,
@@ -90,27 +95,29 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 1),
       fileInfo: const AssetFileInfo(
-        fileName: 'رقم الهوية الوطنية.pdf',
+        fileName: 'doc2.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc2.pdf',
       ),
     ),
     AssetModel(
       id: '7',
-      name: 'رقم الآيبان',
+      name: 'بطاقة هوية',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.medium,
       action: AssetAction.deletion,
       lastEdited: DateTime(2026, 3, 28),
       fileInfo: const AssetFileInfo(
-        fileName: 'رقم الآيبان.pdf',
+        fileName: 'doc3.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc3.pdf',
       ),
     ),
     AssetModel(
       id: '8',
-      name: 'عقد شراكة',
+      name: 'جواز سفر',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.medium,
       action: AssetAction.transferToBeneficiary,
@@ -118,42 +125,45 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 2, 15),
       fileInfo: const AssetFileInfo(
-        fileName: 'عقد شراكة.pdf',
+        fileName: 'doc4.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc4.pdf',
       ),
     ),
 
     // ── Official Documents ─ LOW ─────────────────────────────────────
     AssetModel(
       id: '9',
-      name: 'فاتورة كهرباء',
+      name: 'فاتورة',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.low,
       action: AssetAction.deletion,
       lastEdited: DateTime(2026, 1, 20),
       fileInfo: const AssetFileInfo(
-        fileName: 'فاتورة كهرباء.pdf',
+        fileName: 'doc1.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc1.pdf',
       ),
     ),
     AssetModel(
       id: '10',
-      name: 'إيصال دفع',
+      name: 'إيصال',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.low,
       action: AssetAction.deletion,
       lastEdited: DateTime(2026, 1, 10),
       fileInfo: const AssetFileInfo(
-        fileName: 'إيصال دفع.pdf',
+        fileName: 'doc2.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc2.pdf',
       ),
     ),
     AssetModel(
       id: '11',
-      name: 'تقرير شهري',
+      name: 'كشف حساب',
       category: AssetCategory.officialDocument,
       classification: AssetClassification.low,
       action: AssetAction.transferToBeneficiary,
@@ -161,9 +171,10 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2025, 12, 25),
       fileInfo: const AssetFileInfo(
-        fileName: 'تقرير شهري.pdf',
+        fileName: 'doc3.pdf',
         fileExtension: 'pdf',
         fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc3.pdf',
       ),
     ),
 
@@ -177,9 +188,11 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 5, 2),
       fileInfo: const AssetFileInfo(
-        fileName: 'Photo of.png',
+        fileName: 'fig12.png',
         fileExtension: 'png',
         fileSizeBytes: 99328,
+        fileUrl: 'assets/images/fig12.png',
+        previewUrl: 'assets/images/fig12.png',
       ),
     ),
     AssetModel(
@@ -191,9 +204,11 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 20),
       fileInfo: const AssetFileInfo(
-        fileName: 'memories.jpg',
-        fileExtension: 'jpg',
+        fileName: 'fig13.png',
+        fileExtension: 'png',
         fileSizeBytes: 150000,
+        fileUrl: 'assets/images/fig13.png',
+        previewUrl: 'assets/images/fig13.png',
       ),
     ),
     AssetModel(
@@ -203,9 +218,11 @@ class MockAssetRepository implements AssetRepository {
       action: AssetAction.deletion,
       lastEdited: DateTime(2026, 3, 15),
       fileInfo: const AssetFileInfo(
-        fileName: 'house.png',
+        fileName: 'fig14.png',
         fileExtension: 'png',
         fileSizeBytes: 200000,
+        fileUrl: 'assets/images/fig14.png',
+        previewUrl: 'assets/images/fig14.png',
       ),
     ),
 
@@ -219,9 +236,10 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 10),
       fileInfo: const AssetFileInfo(
-        fileName: 'video of.mp4',
+        fileName: 'vid1.mp4',
         fileExtension: 'mp4',
         fileSizeBytes: 99328,
+        fileUrl: 'assets/videos/vid1.mp4',
       ),
     ),
     AssetModel(
@@ -231,9 +249,10 @@ class MockAssetRepository implements AssetRepository {
       action: AssetAction.deletion,
       lastEdited: DateTime(2026, 3, 5),
       fileInfo: const AssetFileInfo(
-        fileName: 'trip.mp4',
+        fileName: 'vid2.mp4',
         fileExtension: 'mp4',
         fileSizeBytes: 5242880,
+        fileUrl: 'assets/videos/vid2.mp4',
       ),
     ),
     AssetModel(
@@ -245,9 +264,10 @@ class MockAssetRepository implements AssetRepository {
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 2, 1),
       fileInfo: const AssetFileInfo(
-        fileName: 'graduation.mp4',
+        fileName: 'vid1.mp4',
         fileExtension: 'mp4',
         fileSizeBytes: 8388608,
+        fileUrl: 'assets/videos/vid1.mp4',
       ),
     ),
 
@@ -262,6 +282,12 @@ class MockAssetRepository implements AssetRepository {
       assignedBeneficiary: 'Sara',
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 18),
+      fileInfo: const AssetFileInfo(
+        fileName: 'doc4.pdf',
+        fileExtension: 'pdf',
+        fileSizeBytes: 96256,
+        fileUrl: 'assets/docs/doc4.pdf',
+      ),
     ),
     AssetModel(
       id: '19',
@@ -273,6 +299,13 @@ class MockAssetRepository implements AssetRepository {
       assignedBeneficiary: 'Ahmed',
       senderName: 'Sundus Ahmed',
       lastEdited: DateTime(2026, 4, 10),
+      fileInfo: const AssetFileInfo(
+        fileName: 'fig1.png',
+        fileExtension: 'png',
+        fileSizeBytes: 99328,
+        fileUrl: 'assets/images/fig1.png',
+        previewUrl: 'assets/images/fig1.png',
+      ),
     ),
   ];
 

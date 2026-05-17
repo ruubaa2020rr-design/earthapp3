@@ -14,6 +14,7 @@ class AssetFileInfo {
   final String fileExtension;
   final int fileSizeBytes;
   final String? fileUrl;
+  final String? previewUrl;
   final bool isDownloaded;
 
   const AssetFileInfo({
@@ -21,6 +22,7 @@ class AssetFileInfo {
     required this.fileExtension,
     required this.fileSizeBytes,
     this.fileUrl,
+    this.previewUrl,
     this.isDownloaded = false,
   });
 
@@ -38,6 +40,7 @@ class AssetFileInfo {
       fileExtension: json['file_extension'] as String? ?? '',
       fileSizeBytes: json['file_size_bytes'] as int? ?? 0,
       fileUrl: json['file_url'] as String?,
+      previewUrl: json['preview_url'] as String?,
       isDownloaded: json['is_downloaded'] as bool? ?? false,
     );
   }
@@ -48,6 +51,7 @@ class AssetFileInfo {
       'file_extension': fileExtension,
       'file_size_bytes': fileSizeBytes,
       if (fileUrl != null) 'file_url': fileUrl,
+      if (previewUrl != null) 'preview_url': previewUrl,
       'is_downloaded': isDownloaded,
     };
   }
